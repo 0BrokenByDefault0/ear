@@ -23,6 +23,6 @@ py="$HOME/Library/Application Support/EAR Studio/env-0.2/bin/python"
 "$py" -m unittest
 ```
 
-The SCNet adapter uses one padded window per ten seconds to reduce CPU and memory load. Its estimates can differ from the overlapping upstream default. Model inference was developed on Linux CPU. Apple Silicon and the Mac launcher need device testing.
+Compare keeps the default overlap. Inspect stems uses one padded window per ten seconds to reduce CPU and memory load. Its estimates can differ from the overlapping upstream default. Model inference was developed on Linux CPU. Apple Silicon and the Mac launcher need device testing.
 
 [StemFX](https://github.com/barry-mir/stemfx) · [SCNet checkpoint source](https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/tag/v1.0.17)
