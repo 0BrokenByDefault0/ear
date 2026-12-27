@@ -56,7 +56,8 @@ def predict(paths, offsets, details=None):
     model = stemfx.load(device="cpu", checkpoint=weights("model.pt"))
     separator = SCNetSeparator(model_path=weights("sep.ckpt"), device="cpu")
     # Each 10 s excerpt fits one 11 s SCNet window. Avoid three padded passes.
-    separator.config.inference.num_overlap = 1
+    if len(paths) == 1:
+        separator.config.inference.num_overlap = 1
     embeddings = []
     for path, start in zip(paths, offsets, strict=True):
         print("Separating and encoding", Path(path).name, start, flush=True)
